@@ -12,7 +12,7 @@ for f = 1:N
 
     % Gaussian window width
     if k == 0
-        sigma = 1;  % avoid division by zero
+        sigma = 1;  
     else
         sigma = N / (2 * k);
     end

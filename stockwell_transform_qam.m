@@ -1,5 +1,5 @@
 function ST = stockwell_transform_qam(x, fs)
-% x must be column vector
+
 x = x(:);
 N = length(x);
 
@@ -11,7 +11,7 @@ X = fft(x);
 nrows = floor(N/2);
 ST = zeros(nrows, N);
 n = (0:N-1).';
-% Loop over frequencies (k = 1…N/2)
+
 for k = 1:nrows
    
     % Gaussian window width for this frequency

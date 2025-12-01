@@ -74,7 +74,7 @@
 % 
 %     %% ---------------- Stockwell Transform ----------------
 %     case "stockwell"
-%         TFR = st(x');           % S-transform from Stockwell Toolbox
+%         TFR = st(x');           % 
 %         TFR = abs(TFR);
 %         f = linspace(0, fs/2, size(TFR,1));
 %         t = (0:size(TFR,2)-1)/fs;
@@ -135,26 +135,19 @@
 % %         colorbar;
 % %     end
 % % end
-% main.m
-% End-to-end pipeline:
-% 1) Generate QAM signals (16,64,256)
-% 2) Compute TF (all transforms)
-% 3) Save normalized TF images (224x224 RGB)
-% 4) Train CNN on generated dataset
-%
-% Reference uploaded image: /mnt/data/adc4673b-3a46-411d-a1ee-c6c5a30f2629.png
+
 
 clear; 
 clc; 
 close all;
 
-%% Configuration (edit these as needed)
+%% Configuration
 fs = 10e3;                     % sampling frequency
 signal_samples = 2048;         % symbol count before shaping (symbols, not samples)
 transforms = {'stft','spectrogram','stockwell','cwt','wvd'};
-qam_classes = [16];
+qam_classes = [16, 64, 256];
 image_size = [224 224];        % [height width]
-numInstancesPerClass = 1;    % how many examples per class (per transform)
+numInstancesPerClass = 300;    % how many examples per class (per transform)
 dataset_root = fullfile(pwd, 'dataset_tf_images'); % saved images here
 
 % Clean/create dataset folder
@@ -186,7 +179,7 @@ for qi = 1:numel(qam_classes)
             % Compute TFR matrix
             [TFR, tvec, fvec] = compute_tfr_qam(x, fs, method);
 
-            % Standardize: make TFR real and positive for image
+           
             % (abs for complex-valued transforms)
             T = abs(TFR);
 

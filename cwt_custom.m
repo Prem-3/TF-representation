@@ -1,7 +1,5 @@
 function [cwt_matrix, freq_vector] = cwt_custom(x, fs)
-% Continuous Wavelet Transform (CWT) without MATLAB Toolbox
-% Uses Morlet Wavelet
-%
+
 % x   : input signal
 % fs  : sampling frequency
 

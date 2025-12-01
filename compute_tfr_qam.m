@@ -37,7 +37,7 @@
 % 
 %     % ----------------------------- WVD -----------------------------
 %     case 'wvd'
-%         x_wvd = decimate(x, 8);        % adjust factor if needed
+%         x_wvd = decimate(x, 8);        
 %     fs_wvd = fs / 8;
 % 
 %     [TFR, t, f] = wvd(x_wvd, fs_wvd);

@@ -1,4 +1,4 @@
-%load('signal.m');  % Assumes variable 'x' is loaded
+%load('signal.m');  
 fs = 1000;               % Sampling frequency (samples per second)
 t = 0:1/fs:1-1/fs;       % Time vector of length 1 second
 

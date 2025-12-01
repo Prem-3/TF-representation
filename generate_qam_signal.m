@@ -1,4 +1,5 @@
 function x = generate_qam_signal(M, signal_samples,fs)
+
 sps=8;              % samples per symbol
 beta = 0.25;        % roll-off factor
 rrcSpan = 6;        % RRC filter span   
