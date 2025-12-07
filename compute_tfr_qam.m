@@ -65,30 +65,58 @@ function [TFR, t, f] = compute_tfr_qam(x, fs, method)
             t = T;
             f = F;
 
-        case 'stockwell'
-            % Fast small ST
-            TFR = abs(stockwell_transform_qam(x) );
+        case 'stockwell'           
+            
+            TFR = abs(stockwell_transform_qam(x, 256));
             f = linspace(0, fs/2, size(TFR,1));
-            t = linspace(0, N/fs, size(TFR,2));
+            t = linspace(0, length(x)/fs, size(TFR,2));
 
-        case 'cwt'
-            % Reduced scale wavelet (avoids toolbox crash)
-            [cfs, freqs] = cwt_qam(x, fs);
+
+       case 'cwt'
+            numFreqs = 256;
+            [cfs, freqs] = cwt_qam(x, fs, numFreqs);
             TFR = abs(cfs);
-            f = freqs;
-            t = linspace(0, N/fs, size(TFR,2));
+            t  = linspace(0, N/fs, size(TFR,2));
+            f  = freqs;
+
+
 
         case 'wvd'
-            [TFR, f, t] = wvd(x, fs);
-            % % Ensure real positive magnitude
-             TFR = abs(TFR);
+    % --- Ensure correct type and shape ---
+    x = double(x(:));
+    N = length(x);
 
-            % Resize to 512×512 to match other transforms
-            TFR = imresize(TFR, [512 512]);
-            f = linspace(0, fs/2, 512);
-            t = linspace(0, N/fs, 512);
+    % --- Downsample long signals for safety ---
+    if N > 8192
+        decFactor = ceil(N/4096);
+        x = decimate(x, decFactor);
+        fs = fs / decFactor;
+    end
 
-        otherwise
-            error("Unknown method");
+    % --- Try WVD normally ---
+    try
+        [TFR_raw, f, t] = wvd(x, fs);
+        TFR = abs(TFR_raw);
+
+    catch
+        warning('WVD failed. Using fallback.');
+
+        % --- Fallback TFR (safe dummy) ---
+        TFR = zeros(256,256);
+        f = linspace(0, fs/2, 256);
+        t = linspace(0, length(x)/fs, 256);
+    end
+
+    % --- Resize final image to 512×512 for CNN ---
+    TFR = imresize(TFR, [512 512]);
+
+   % return;
+
+
+
+
+
+        % otherwise
+        %     error("Unknown method");
     end
 end

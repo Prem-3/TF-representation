@@ -145,7 +145,7 @@ close all;
 fs = 10e3;                     % sampling frequency
 signal_samples = 2048;         % symbol count before shaping (symbols, not samples)
 transforms = {'stft','spectrogram','stockwell','cwt','wvd'};
-qam_classes = [16, 64, 256];
+qam_classes = [16,64,256];
 image_size = [224 224];        % [height width]
 numInstancesPerClass = 300;    % how many examples per class (per transform)
 dataset_root = fullfile(pwd, 'dataset_tf_images'); % saved images here
